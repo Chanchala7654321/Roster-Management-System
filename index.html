@@ -4,712 +4,700 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Roster Management System</title>
+    <title>Roster Management System | Smart Task & Duty Allocation</title>
+    <meta name="description" content="Manage shared duties efficiently and fairly. Track responsibilities, assign tasks, and monitor team performance easily.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
 
-    <header>
-        <nav class="navbar">
-            <div class="logo">
-                <img src="./logo.png" alt="Logo">
-                <span>RMS</span>
-            </div>
-
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#home-section">Home</a></li>
-                <li><a href="#duties-section">Duties</a></li>
-                <li><a href="#user-section">Users</a></li>
-                <li><a href="#management-section-two">Requests</a></li>
-                <li><a href="#dashboard-section">Dashboard</a></li>
-                <li><a href="#contact">Contact Us</a></li>
-                <li class="mobile-logout"><button class="logout-btn">Logout</button></li>
-            </ul>
-
-            <button class="logout-btn desktop-logout">Logout</button>
-
-            <div class="hamburger" id="hamburger">
-                <i class="fas fa-bars"></i>
-            </div>
-        </nav>
-    </header>
-
-    <!-- =============== hero =============== -->
-
-    <section class="hero" id="home-section">
-        <div class="hero-content">
-            <h1>Roster Management System</h1>
-            <p>Manage shared duties efficiently and fairly. Track responsibilities, assign tasks, and monitor
-                performance easily.</p>
-        </div>
-
-        <div class="stats-container">
-            <a href="#duties-section" class="card-link">
-                <div class="card">
-                    <div class="icon-circle"><i class="fa-regular fa-file-lines"></i></div>
-                    <h3>Total Duties</h3>
-                    <p class="count">8</p>
-                    <p class="sub-text">View and manage all duties</p>
-                </div>
-            </a>
-
-            <a href="#user-section" class="card-link">
-                <div class="card">
-                    <div class="icon-circle"><i class="fa-solid fa-users"></i></div>
-                    <h3>Total Users</h3>
-                    <p class="count">10</p>
-                    <p class="sub-text">Manage team members</p>
-                </div>
-            </a>
-
-            <a href="#contact" class="card-link">
-                <div class="card">
-                    <div class="icon-circle"><i class="fa-solid fa-headset"></i></div>
-                    <h3>Contact Support</h3>
-                    <p class="count">Send Feedback</p>
-                    <p class="sub-text">Get help and support</p>
-                </div>
-            </a>
-        </div>
-    </section>
-
-    <!-- ============== secp 2================ -->
-
-    <main class="duties-container" id="duties-section">
-        <div class="duties-header">
-            <h1>Duties Management</h1>
-            <div class="action-buttons">
-                <button class="btn add-btn admin-only"><i class="fa-solid fa-plus"></i> Add Duty</button>
-                <button class="btn assign-btn"><i class="fa-solid fa-user-plus"></i> Assign Duty</button>
-            </div>
-        </div>
-
-        <div class="search-section">
-            <input type="text" placeholder=" 🔍 Search by duty name, description, assigned user, or status...">
-        </div>
-
-        <div class="summary-grid">
-            <div class="mini-card">
-                <p>Total Duties</p>
-                <h2 class="blue-text">8</h2>
-            </div>
-            <div class="mini-card">
-                <p>Completed</p>
-                <h2 class="green-text">3</h2>
-            </div>
-            <div class="mini-card">
-                <p>Pending</p>
-                <h2 class="red-text">4</h2>
-            </div>
-            <div class="mini-card">
-                <p>Skipped</p>
-                <h2 class="yellow-text">1</h2>
-            </div>
-        </div>
-
-        <div class="table-wrapper">
-            <table class="duties-table">
-                <thead>
-                    <tr>
-                        <th></th>
-                        <th>ID</th>
-                        <th>DUTY NAME</th>
-                        <th>DESCRIPTION</th>
-                        <th>ASSIGNED TO</th>
-                        <th>ADDED BY</th>
-                        <th>DATE</th>
-                        <th>STATUS</th>
-                        <th>ACTIONS</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><input type="checkbox" class="duty-checkbox"></td>
-                        <td>1</td>
-                        <td><strong>Cleaning</strong></td>
-                        <td>Room Clean</td>
-                        <td>John Smith</td>
-                        <td>System</td>
-                        <td>2024-02-22</td>
-                        <td><span class="status pending">Pending</span></td>
-                        <td>
-                            <i class="fa-solid fa-pen edit-icon admin-only"></i>
-                            <i class="fa-solid fa-trash delete-icon admin-only"></i>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </main>
-
-    <div class="modal" id="dutyModal">
-        <div class="modal-content">
-            <h2>Add Duty</h2>
-            <form id="add-duty-form">
-                <label>Duty Name</label>
-                <select id="dutyName" required>
-                    <option value="">Select Duty Type</option>
-                    <option value="Cleaning">Cleaning</option>
-                    <option value="Cooking">Cooking</option>
-                    <option value="Laundry">Laundry</option>
-                    <option value="Gardening">Gardening</option>
-                    <option value="Shopping">Shopping</option>
-                    <option value="Maintenance">Maintenance</option>
-                    <option value="Other">Other</option>
-                </select>
-
-                <label>Description</label>
-                <input type="text" id="dutyDesc" required>
-
-                <label>Date</label>
-                <input type="date" id="dutyDate" required>
-
-                <label>Assign To</label>
-                <select id="dutyUser" required>
-                    <option value="">Select User</option>
-                    <option value="John Smith">John Smith</option>
-                    <option value="Sarah Johnson">Sarah Johnson</option>
-                    <option value="Mike Davis">Mike Davis</option>
-                    <option value="Emily Brown">Emily Brown</option>
-                    <option value="David Wilson">David Wilson</option>
-                    <option value="Lisa Anderson">Lisa Anderson</option>
-                    <option value="Tom Martinez">Tom Martinez</option>
-                    <option value="Anna Taylor">Anna Taylor</option>
-                    <option value="Chris Lee">Chris Lee</option>
-                    <option value="Jessica White">Jessica White</option>
-                </select>
-
-                <label>Status</label>
-                <select id="dutyStatus" required>
-                    <option value="pending">Pending</option>
-                    <option value="completed">Completed</option>
-                    <option value="skipped">Skipped</option>
-                </select>
-
-                <div class="modal-buttons">
-                    <button type="button" id="cancelBtn">Cancel</button>
-                    <button type="submit" id="saveDutyBtn">Save</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div id="assign-modal" class="modal-overlay" style="display: none;">
-        <div class="modal-card">
-            <h3>Assign Duty</h3>
-            <form id="assign-duty-form">
-                <div class="input-group">
-                    <label>Select Duty</label>
-                    <select id="assign-duty-select" required>
-                        <option value="">Choose a duty</option>
-                    </select>
-                </div>
-
-                <div class="input-group">
-                    <label>Select User</label>
-                    <select id="assign-user-select" required>
-                        <option value="">Choose a user</option>
-                        <option value="John Smith">John Smith</option>
-                        <option value="Sarah Johnson">Sarah Johnson</option>
-                        <option value="Mike Davis">Mike Davis</option>
-                        <option value="Emily Brown">Emily Brown</option>
-                        <option value="David Wilson">David Wilson</option>
-                        <option value="Lisa Anderson">Lisa Anderson</option>
-                        <option value="Tom Martinez">Tom Martinez</option>
-                        <option value="Anna Taylor">Anna Taylor</option>
-                        <option value="Chris Lee">Chris Lee</option>
-                        <option value="Jessica White">Jessica White</option>
-                    </select>
-                </div>
-
-                <div class="input-group">
-                    <label>Select Date</label>
-                    <input type="date" id="assign-duty-date" required>
-                </div>
-
-                <div class="modal-actions">
-                    <button type="button" class="btn-cancel" onclick="closeAssignModal()">Cancel</button>
-                    <button type="submit" class="btn assign-btn">
-                        <i class="fa-solid fa-user-plus"></i> Assign Duty
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- =================== page 3 ====================== -->
-
-
-    <section class="management-section" id="user-section">
-        <div class="table-header">
-            <h2>Users Management</h2>
-            <div class="header-actions">
-                <div class="search-container">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="userSearch" placeholder="Search users...">
-                </div>
-
-                <button class="add-user-btn admin-only">
-                    <i class="fa-solid fa-user-plus"></i> Add User
-                </button>
-            </div>
-        </div>
-
-        <div class="table-container">
-
-
-
-            <table class="user-table">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>NAME</th>
-                        <th>EMAIL</th>
-                        <th>ROLE</th>
-                        <th>STATUS</th>
-                        <th>ACTIONS</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td class="user-name">John Smith</td>
-                        <td>john@mail.com</td>
-                        <td><span class="badge-role">User</span></td>
-                        <td><span class="badge-status active">Active</span></td>
-                        <td class="actions">
-                            <i class="fa-regular fa-eye view-icon"></i>
-                            <i class="fa-regular fa-trash-can delete-icon admin-only"></i>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td class="user-name">Sarah Johnson</td>
-                        <td>sarah@mail.com</td>
-                        <td><span class="badge-role">User</span></td>
-                        <td><span class="badge-status active">Active</span></td>
-                        <td class="actions">
-                            <i class="fa-regular fa-eye view-icon"></i>
-                            <i class="fa-regular fa-trash-can delete-icon"></i>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>5</td>
-                        <td class="user-name">David Wilson</td>
-                        <td>david@mail.com</td>
-                        <td><span class="badge-role">User</span></td>
-                        <td><span class="badge-status inactive">Inactive</span></td>
-                        <td class="actions">
-                            <i class="fa-regular fa-eye view-icon"></i>
-                            <i class="fa-regular fa-trash-can delete-icon"></i>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
-    <!-- ========= new user =========== -->
-
-    <div id="user-modal" class="modal-overlay" style="display: none;">
-        <div class="modal-card">
-            <h3>Add User</h3>
-            <form id="add-user-form">
-                <div class="input-group">
-                    <label>Name</label>
-                    <input type="text" id="new-user-name" placeholder="Enter full name" required>
-                </div>
-
-                <div class="input-group">
-                    <label>Email</label>
-                    <input type="email" id="new-user-email" placeholder="Enter email address" required>
-                </div>
-
-                <div class="input-group">
-                    <label>Role</label>
-                    <select id="new-user-role" required>
-                        <option value="User">User</option>
-                        <option value="Admin">Admin</option>
-                    </select>
-                </div>
-
-                <div class="modal-actions">
-                    <button type="button" class="btn-cancel" onclick="closeUserModal()">Cancel</button>
-                    <button type="submit" class="btn-save">Save</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div id="user-view-modal" class="modal-overlay" style="display: none;">
-        <div class="modal-card">
-            <div class="user-view-row">
-                <span id="view-user-id">1</span>
-                <span id="view-user-name">John Smith</span>
-                <span id="view-user-email">john@mail.com</span>
-                <span class="badge-role" id="view-user-role">User</span>
-                <span class="badge-status active" id="view-user-status">Active</span>
-            </div>
-
-            <h4 class="user-view-title">Pie Chart Dashboard</h4>
-
-            <div class="user-view-charts">
-                <div class="user-chart-card">
-                    <canvas id="view-user-chart-status"></canvas>
-                </div>
-                <div class="user-chart-card">
-                    <canvas id="view-user-chart-pie"></canvas>
-                </div>
-            </div>
-
-            <div class="user-view-summary">
-                <h4>Dashboard Summary</h4>
-                <p id="view-user-dashboard">Total: 1 | Completed: 0 | Pending: 0 | Skipped: 1</p>
-            </div>
-
-            <div class="modal-actions">
-                <button type="button" class="btn-cancel" onclick="closeUserViewModal()">Close</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- =================== page 4==================== -->
-
-    <section class="management-section" id="management-section-two">
-        <div class="table-header">
-            <div class="header-text">
-                <h2>Requests</h2>
-                <p class="sub-title">View and submit duty requests</p>
-            </div>
-
-            <div class="header-actions">
-                <div class="search-container">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="requestSearch" placeholder="Search requests...">
-                </div>
-                <button class="add-user-btn">
-                    <i class="fa-solid fa-plus"></i> Submit Request
-                </button>
-            </div>
-        </div>
-
-        <div class="table-container">
-            <table class="user-table" id="requestTable">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>USER</th>
-                        <th>DUTY</th>
-                        <th>TYPE</th>
-                        <th>REASON</th>
-                        <th>DATE</th>
-                        <th>STATUS</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>John Smith</td>
-                        <td>Cleaning</td>
-                        <td><span class="badge-type skip">Skip</span></td>
-                        <td>Sick</td>
-                        <td>2024-02-21</td>
-                        <td><span class="badge-status pending">Pending</span></td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td>Sarah Johnson</td>
-                        <td>Cooking</td>
-                        <td><span class="badge-type swap">Swap</span></td>
-                        <td>Family Emergency</td>
-                        <td>2024-02-20</td>
-                        <td><span class="badge-status approved">Approved</span></td>
-                    </tr>
-                    <tr>
-                        <td>4</td>
-                        <td>Emily Brown</td>
-                        <td>Gardening</td>
-                        <td><span class="badge-type swap">Swap</span></td>
-                        <td>Work Conflict</td>
-                        <td>2024-02-18</td>
-                        <td><span class="badge-status rejected">Rejected</span></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
-    <!-- ============== skip and ssine roal =========== -->
-
-    <div id="request-modal" class="modal-overlay" style="display: none;">
-        <div class="modal-card">
-            <h3>Submit Request</h3>
-            <form id="submit-request-form">
-                <div class="input-group">
-                    <label>Request Type</label>
-                    <select id="request-type" onchange="toggleSwapField()" required>
-                        <option value="Skip">Skip</option>
-                        <option value="Swap">Swap</option>
-                    </select>
-                </div>
-
-                <div class="input-group">
-                    <label>Select Duty</label>
-                    <select id="request-duty-select" required>
-                        <option value="">Choose a duty...</option>
-                        <option value="Cleaning">Cleaning</option>
-                        <option value="Cooking">Cooking</option>
-                        <option value="Laundry">Laundry</option>
-                    </select>
-                </div>
-
-                <div class="input-group" id="swap-user-group" style="display: none;">
-                    <label>Swap With (Optional)</label>
-                    <select id="swap-user-select">
-                        <option value="">Choose a user...</option>
-                        <option value="Sarah Johnson">Sarah Johnson</option>
-                        <option value="Mike Davis">Mike Davis</option>
-                    </select>
-                </div>
-
-                <div class="input-group">
-                    <label>Reason</label>
-                    <textarea id="request-reason" placeholder="Explain why you need this request..." rows="3"
-                        required></textarea>
-                </div>
-
-                <div class="modal-actions">
-                    <button type="button" class="btn-cancel" onclick="closeRequestModal()">Cancel</button>
-                    <button type="submit" class="btn-save">Submit Request</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-
-
-    <!-- ========= page 5 ================ -->
-
-    <!-- =========== for dashbord ============ -->
-
-        <section id="dashboard-section" class="management-section">
-        <div class="header-text">
-            <h2 id="dash-title">My Dashboard</h2>
-            <p class="sub-title">Track duties and performance</p>
-        </div>
-
-        <div class="summary-grid" id="dash-stats">
-            <div class="mini-card">
-                <p>Completed Duties</p>
-                <h2 class="green-text" id="stat-completed">0</h2>
-            </div>
-            <div class="mini-card">
-                <p>Pending Duties</p>
-                <h2 class="red-text" id="stat-pending">0</h2>
-            </div>
-            <div class="mini-card">
-                <p>Skipped Duties</p>
-                <h2 class="yellow-text" id="stat-skipped">0</h2>
-            </div>
-            <div class="mini-card">
-                <p>Total Duties</p>
-                <h2 class="blue-text" id="stat-total">0</h2>
-            </div>
-        </div>
-
-        <section class="dashboard-panel">
-            <h3 class="dashboard-panel-title">Duty Insights</h3>
-            <div class="dashboard-chart-grid">
-                <div class="dashboard-chart-card">
-                    <canvas id="barchart"></canvas>
-                </div>
-                <div class="dashboard-chart-card">
-                    <canvas id="doughnut"></canvas>
-                </div>
-            </div>
-        </section>
-
-    </section>
-
-    <!-- =========== page 6 =================== -->
-
-    <section id="contact">
-        <section class="contact-header">
-            <h1>Contact Us</h1>
-            <p>Get in touch with our team</p>
-        </section>
-
-        <section class="contact-main">
-            <div class="contact-grid">
-
-                <div class="connect-side">
-                    <h2>Let's Connect</h2>
-                    <p class="connect-text">
-                        Have questions about our campus information system? Want to learn more about student placements
-                        or
-                        campus facilities? We're here to help!
-                    </p>
-
-                    <div class="info-group">
-                        <div class="info-box">
-                            <div class="icon-sq"><i class="fa-solid fa-location-dot"></i></div>
-                            <div class="text-sq">
-                                <strong>Visit Us</strong>
-                                <p>Silicon Valley Campus<br>123 Innovation Drive<br>San Jose, CA 95110</p>
-                            </div>
-                        </div>
-
-                        <div class="info-box">
-                            <div class="icon-sq"><i class="fa-solid fa-phone"></i></div>
-                            <div class="text-sq">
-                                <strong>Call Us</strong>
-                                <p>+1 (555) 123-4567<br>Mon-Fri: 9:00 AM - 6:00 PM PST</p>
-                            </div>
-                        </div>
-
-                        <div class="info-box">
-                            <div class="icon-sq"><i class="fa-solid fa-envelope"></i></div>
-                            <div class="text-sq">
-                                <strong>Email Us</strong>
-                                <p>info@campus-info.edu<br>support@campus-info.edu</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="follow-us">
-                        <h4>Follow Us</h4>
-                        <div class="social-row">
-                            <a href="https://www.facebook.com/" target="_blank"><i
-                                    class="fa-brands fa-facebook-f"></i></a>
-                            <a href="https://x.com/Chanchala654321" target="_blank"><i
-                                    class="fa-brands fa-twitter"></i></a>
-                            <a href="https://www.linkedin.com/in/chanchala-sidar/" target="_blank"><i
-                                    class="fa-brands fa-linkedin-in"></i></a>
-                            <a href="https://www.instagram.com/accounts/login/?hl=en" target="_blank"><i
-                                    class="fa-brands fa-instagram"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <form>
-                    <div class="input-field">
-                        <label>Full Name *</label>
-                        <div class="input-icon-wrapper">
-                            <i class="fa-regular fa-user"></i>
-                            <input type="text" placeholder="John Doe">
-                        </div>
-                    </div>
-
-                    <div class="input-field">
-                        <label>Email Address *</label>
-                        <div class="input-icon-wrapper">
-                            <i class="fa-regular fa-envelope"></i>
-                            <input type="email" placeholder="john@example.com">
-                        </div>
-                    </div>
-
-                    <div class="input-field">
-                        <label>Phone Number *</label>
-                        <div class="input-icon-wrapper">
-                            <i class="fa-solid fa-phone"></i>
-                            <input type="text" placeholder="+1 (555) 123-4567">
-                        </div>
-                    </div>
-
-                    <div class="input-field">
-                        <label>Subject *</label>
-                        <div class="input-icon-wrapper">
-                            <i class="fa-regular fa-comment-dots"></i>
-                            <select required>
-                                <option value="" selected disabled>Select a subject</option>
-                                <option value="general">General Inquiry</option>
-                                <option value="technical">Technical Support</option>
-                                <option value="account">Account Access</option>
-                                <option value="duty">Duty Management Help</option>
-                                <option value="request">Request Status Issue</option>
-                                <option value="feedback">Feedback / Suggestion</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="input-field">
-                        <label>Message *</label>
-                        <textarea placeholder="Tell us how we can help you..." rows="4"></textarea>
-                        <span class="limit">0/500 characters</span>
-                    </div>
-
-                    <button type="submit" class="btn-send">
-                        <i class="fa-solid fa-paper-plane"></i> Send Message
-                    </button>
-                </form>
-
-            </div>
-        </section>
-    </section>
-
-
-
-
-    <!-- ============== footer ====================== -->
-
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-col">
-                <div class="footer-logo">
+    <!-- ==================== AUTHENTICATION SECTION (Single Page Auth) ==================== -->
+    <div id="auth-section" class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">
                     <img src="./logo.png" alt="RMS Logo">
-                    <span>Roster Management System</span>
+                    <span>RMS</span>
                 </div>
-                <p class="footer-desc">
-                    Smart Roster Management App for organizing duties, tracking task completion, and ensuring fair
-                    responsibility distribution.
+                <h2 id="auth-title">Roster Management System</h2>
+                <p id="auth-sub">Sign in to access your roster dashboard</p>
+            </div>
+
+            <form id="auth-form" autocomplete="off">
+                <!-- USERNAME (Signup only) -->
+                <div class="input-field" id="username-field" style="display: none;">
+                    <label for="username"><i class="fa-regular fa-user"></i> Username</label>
+                    <input type="text" id="username" placeholder="Enter username">
+                </div>
+
+                <!-- EMAIL / IDENTIFIER -->
+                <div class="input-field">
+                    <label for="email" id="email-label"><i class="fa-regular fa-envelope"></i> Email or Username</label>
+                    <input type="text" id="email" placeholder="Enter email or username" required>
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="input-field">
+                    <label for="password"><i class="fa-solid fa-lock"></i> Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" placeholder="Enter password" required>
+                        <i class="fa-regular fa-eye toggle-password" id="toggle-password"></i>
+                    </div>
+                </div>
+
+                <!-- ROLE -->
+                <div class="input-field">
+                    <label for="role"><i class="fa-solid fa-user-shield"></i> Select Role</label>
+                    <select id="role" required>
+                        <option value="">Choose Role</option>
+                        <option value="admin">Admin</option>
+                        <option value="user">User</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary auth-submit-btn" id="auth-btn">
+                    <span>Login to System</span> <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p class="auth-switch">
+                    <span id="switch-text">Don't have an account?</span>
+                    <a href="#" id="toggle-auth">Sign Up</a>
                 </p>
-                </p>
-            </div>
 
-            <div class="footer-col footer-a">
-                <h4>Quick Links</h4>
-                <ul>
-                    <li><a href="#home-section">Home</a></li>
-                    <li><a href="#duties-section">Duties</a></li>
-                    <li><a href="#user-section">Users</a></li>
-                    <li><a href="#management-section-two">Requests</a></li>
+                <div class="demo-creds">
+                    <p class="demo-title"><i class="fa-solid fa-key"></i> Quick Demo Login Credentials:</p>
+                    <div class="demo-chips">
+                        <button type="button" class="demo-chip" onclick="fillDemoCreds('admin', 'admin123', 'admin')">
+                            <strong>Admin:</strong> admin / admin123
+                        </button>
+                        <button type="button" class="demo-chip" onclick="fillDemoCreds('user', 'user123', 'user')">
+                            <strong>User:</strong> user / user123
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APPLICATION SECTION ==================== -->
+    <div id="app-section" class="app-wrapper" style="display: none;">
+
+        <header>
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="./logo.png" alt="RMS Logo">
+                    <span>RMS Portal</span>
+                </div>
+
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#home-section" class="nav-item active"><i class="fa-solid fa-house"></i> Home</a></li>
+                    <li><a href="#duties-section" class="nav-item"><i class="fa-solid fa-list-check"></i> Duties</a></li>
+                    <li><a href="#user-section" class="nav-item"><i class="fa-solid fa-users"></i> Users</a></li>
+                    <li><a href="#management-section-two" class="nav-item"><i class="fa-solid fa-code-pull-request"></i> Requests</a></li>
+                    <li><a href="#dashboard-section" class="nav-item"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+                    <li><a href="#contact" class="nav-item"><i class="fa-solid fa-headset"></i> Contact Us</a></li>
+                    <li class="mobile-logout"><button class="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button></li>
                 </ul>
+
+                <div class="user-badge-nav">
+                    <span id="nav-user-display" class="user-name-tag">User</span>
+                    <button class="logout-btn desktop-logout" title="Log Out"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+                </div>
+
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </header>
+
+        <!-- =============== HERO SECTION =============== -->
+        <section class="hero" id="home-section">
+            <div class="hero-content">
+                <span class="hero-badge"><i class="fa-solid fa-sparkles"></i> Intelligent Task Scheduling</span>
+                <h1>Roster Management System</h1>
+                <p>Manage shared duties efficiently and fairly. Track team responsibilities, assign tasks, and monitor completion metrics seamlessly.</p>
             </div>
 
-            <div class="footer-col footer-a">
-                <h4>Resources</h4>
-                <ul>
-                    <li><a href="#dashboard-section">Dashboard</a></li>
-                    <li><a href="#contact">Contact Us</a></li>
-                    <li><a href="#user-section">Admin Portal</a></li>
-                </ul>
-            </div>
+            <div class="stats-container">
+                <a href="#duties-section" class="card-link">
+                    <div class="card">
+                        <div class="icon-circle"><i class="fa-regular fa-file-lines"></i></div>
+                        <h3>Total Duties</h3>
+                        <p class="count" id="hero-duty-count">8</p>
+                        <p class="sub-text">View and manage all duties</p>
+                    </div>
+                </a>
 
-            <div class="footer-col">
-                <h4>Connect With Us</h4>
-                <div class="footer-socials">
-                    <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="https://x.com/Chanchala654321" target="_blank"><i class="fa-brands fa-twitter"></i></a>
-                    <a href="https://www.linkedin.com/in/chanchala-sidar/" target="_blank"><i
-                            class="fa-brands fa-linkedin-in"></i></a>
-                    <a href="https://www.instagram.com/accounts/login/?hl=en" target="_blank"><i
-                            class="fa-brands fa-instagram"></i></a>
+                <a href="#user-section" class="card-link">
+                    <div class="card">
+                        <div class="icon-circle"><i class="fa-solid fa-users"></i></div>
+                        <h3>Total Users</h3>
+                        <p class="count" id="hero-user-count">5</p>
+                        <p class="sub-text">Manage team members</p>
+                    </div>
+                </a>
+
+                <a href="#contact" class="card-link">
+                    <div class="card">
+                        <div class="icon-circle"><i class="fa-solid fa-headset"></i></div>
+                        <h3>Contact Support</h3>
+                        <p class="count">Send Feedback</p>
+                        <p class="sub-text">Get help and support</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- ============== DUTIES MANAGEMENT SECTION ================ -->
+        <main class="duties-container" id="duties-section">
+            <div class="section-card">
+                <div class="duties-header">
+                    <div>
+                        <h2>Duties Management</h2>
+                        <p class="sub-title">Overview of active and assigned tasks</p>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn add-btn admin-only"><i class="fa-solid fa-plus"></i> Add Duty</button>
+                        <button class="btn assign-btn"><i class="fa-solid fa-user-plus"></i> Assign Duty</button>
+                    </div>
+                </div>
+
+                <div class="search-section">
+                    <div class="search-container">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="dutySearch" placeholder="Search by duty name, description, assigned user, or status...">
+                    </div>
+                </div>
+
+                <div class="summary-grid">
+                    <div class="mini-card">
+                        <p>Total Duties</p>
+                        <h2 class="blue-text" id="summary-total-duties">8</h2>
+                    </div>
+                    <div class="mini-card">
+                        <p>Completed</p>
+                        <h2 class="green-text" id="summary-completed-duties">3</h2>
+                    </div>
+                    <div class="mini-card">
+                        <p>Pending</p>
+                        <h2 class="red-text" id="summary-pending-duties">4</h2>
+                    </div>
+                    <div class="mini-card">
+                        <p>Skipped</p>
+                        <h2 class="yellow-text" id="summary-skipped-duties">1</h2>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="duties-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="select-all-duties"></th>
+                                <th>ID</th>
+                                <th>DUTY NAME</th>
+                                <th>DESCRIPTION</th>
+                                <th>ASSIGNED TO</th>
+                                <th>ADDED BY</th>
+                                <th>DATE</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Dynamic Content -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- Add / Edit Duty Modal -->
+        <div class="modal" id="dutyModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="dutyModalTitle">Add Duty</h2>
+                    <button class="close-modal-btn" onclick="closeDutyModal()">&times;</button>
+                </div>
+                <form id="add-duty-form">
+                    <div class="input-group">
+                        <label for="dutyName">Duty Name</label>
+                        <select id="dutyName" required>
+                            <option value="">Select Duty Type</option>
+                            <option value="Cleaning">Cleaning</option>
+                            <option value="Cooking">Cooking</option>
+                            <option value="Laundry">Laundry</option>
+                            <option value="Gardening">Gardening</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Maintenance">Maintenance</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="dutyDesc">Description</label>
+                        <input type="text" id="dutyDesc" placeholder="e.g. Clean kitchen counters and floor" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="dutyDate">Date</label>
+                        <input type="date" id="dutyDate" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="dutyUser">Assign To</label>
+                        <select id="dutyUser" required>
+                            <option value="">Select User</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="dutyStatus">Status</label>
+                        <select id="dutyStatus" required>
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                            <option value="skipped">Skipped</option>
+                        </select>
+                    </div>
+
+                    <div class="modal-buttons">
+                        <button type="button" id="cancelBtn" class="btn-cancel">Cancel</button>
+                        <button type="submit" id="saveDutyBtn" class="btn-save">Save Duty</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Assign Duty Modal -->
+        <div id="assign-modal" class="modal-overlay" style="display: none;">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h3>Assign Duty</h3>
+                    <button class="close-modal-btn" onclick="closeAssignModal()">&times;</button>
+                </div>
+                <form id="assign-duty-form">
+                    <div class="input-group">
+                        <label for="assign-duty-select">Select Duty</label>
+                        <select id="assign-duty-select" required>
+                            <option value="">Choose a duty</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="assign-user-select">Select User</label>
+                        <select id="assign-user-select" required>
+                            <option value="">Choose a user</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="assign-duty-date">Select Date</label>
+                        <input type="date" id="assign-duty-date" required>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel" onclick="closeAssignModal()">Cancel</button>
+                        <button type="submit" class="btn assign-btn">
+                            <i class="fa-solid fa-user-plus"></i> Assign Duty
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- =================== USERS MANAGEMENT SECTION ====================== -->
+        <section class="management-section" id="user-section">
+            <div class="section-card">
+                <div class="table-header">
+                    <div>
+                        <h2>Users Management</h2>
+                        <p class="sub-title">Directory of active members and administrators</p>
+                    </div>
+                    <div class="header-actions">
+                        <div class="search-container">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="userSearch" placeholder="Search users by name, email, role...">
+                        </div>
+
+                        <button class="add-user-btn admin-only">
+                            <i class="fa-solid fa-user-plus"></i> Add User
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="user-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>NAME</th>
+                                <th>EMAIL</th>
+                                <th>ROLE</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Dynamic Content -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add / Edit User Modal -->
+        <div id="user-modal" class="modal-overlay" style="display: none;">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h3 id="userModalTitle">Add User</h3>
+                    <button class="close-modal-btn" onclick="closeUserModal()">&times;</button>
+                </div>
+                <form id="add-user-form">
+                    <div class="input-group">
+                        <label for="new-user-name">Full Name</label>
+                        <input type="text" id="new-user-name" placeholder="Enter full name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="new-user-email">Email Address</label>
+                        <input type="email" id="new-user-email" placeholder="Enter email address" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="new-user-role">Role</label>
+                        <select id="new-user-role" required>
+                            <option value="User">User</option>
+                            <option value="Admin">Admin</option>
+                        </select>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel" onclick="closeUserModal()">Cancel</button>
+                        <button type="submit" class="btn-save">Save User</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- User View & Insights Modal -->
+        <div id="user-view-modal" class="modal-overlay" style="display: none;">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h3>User Profile & Insights</h3>
+                    <button class="close-modal-btn" onclick="closeUserViewModal()">&times;</button>
+                </div>
+                <div class="user-view-row">
+                    <span><strong>ID:</strong> <span id="view-user-id">1</span></span>
+                    <span><strong>Name:</strong> <span id="view-user-name">John Smith</span></span>
+                    <span><strong>Email:</strong> <span id="view-user-email">john@mail.com</span></span>
+                    <span class="badge-role" id="view-user-role">User</span>
+                    <span class="badge-status active" id="view-user-status">Active</span>
+                </div>
+
+                <h4 class="user-view-title">Individual Performance Dashboard</h4>
+
+                <div class="user-view-charts">
+                    <div class="user-chart-card">
+                        <canvas id="view-user-chart-status"></canvas>
+                    </div>
+                    <div class="user-chart-card">
+                        <canvas id="view-user-chart-pie"></canvas>
+                    </div>
+                </div>
+
+                <div class="user-view-summary">
+                    <h4>Task Distribution Breakdown</h4>
+                    <p id="view-user-dashboard">Total: 0 | Completed: 0 | Pending: 0 | Skipped: 0</p>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeUserViewModal()">Close View</button>
                 </div>
             </div>
         </div>
 
-        <div class="footer-bottom">
-            <p>© 2026 Roster Management App | Designed & Developed by Chanchala Sidar</p>
-            <p>Powered by RMS Technology</p>
+        <!-- =================== REQUESTS MANAGEMENT SECTION ==================== -->
+        <section class="management-section" id="management-section-two">
+            <div class="section-card">
+                <div class="table-header">
+                    <div class="header-text">
+                        <h2>Requests Management</h2>
+                        <p class="sub-title">View and submit duty skip or swap requests</p>
+                    </div>
+
+                    <div class="header-actions">
+                        <div class="search-container">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="requestSearch" placeholder="Search requests by user, duty, reason...">
+                        </div>
+                        <button class="add-user-btn" onclick="openRequestModal()">
+                            <i class="fa-solid fa-plus"></i> Submit Request
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="user-table" id="requestTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>USER</th>
+                                <th>DUTY</th>
+                                <th>TYPE</th>
+                                <th>REASON</th>
+                                <th>DATE</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Dynamic Content -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Submit Request Modal -->
+        <div id="request-modal" class="modal-overlay" style="display: none;">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h3>Submit Request</h3>
+                    <button class="close-modal-btn" onclick="closeRequestModal()">&times;</button>
+                </div>
+                <form id="submit-request-form">
+                    <div class="input-group">
+                        <label for="request-type">Request Type</label>
+                        <select id="request-type" onchange="toggleSwapField()" required>
+                            <option value="Skip">Skip Duty</option>
+                            <option value="Swap">Swap Duty</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="request-duty-select">Select Duty</label>
+                        <select id="request-duty-select" required>
+                            <option value="">Choose a duty...</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group" id="swap-user-group" style="display: none;">
+                        <label for="swap-user-select">Swap With (Optional)</label>
+                        <select id="swap-user-select">
+                            <option value="">Choose a user...</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="request-reason">Reason</label>
+                        <textarea id="request-reason" placeholder="Explain why you need this skip or swap request..." rows="3" required></textarea>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel" onclick="closeRequestModal()">Cancel</button>
+                        <button type="submit" class="btn-save">Submit Request</button>
+                    </div>
+                </form>
+            </div>
         </div>
-    </footer>
+
+        <!-- =================== DASHBOARD & ANALYTICS SECTION ==================== -->
+        <section id="dashboard-section" class="management-section">
+            <div class="section-card">
+                <div class="header-text">
+                    <h2 id="dash-title">My Analytics Dashboard</h2>
+                    <p class="sub-title">Track overall duty trends and responsibility metrics</p>
+                </div>
+
+                <div class="summary-grid" id="dash-stats">
+                    <div class="mini-card">
+                        <p>Completed Duties</p>
+                        <h2 class="green-text" id="stat-completed">0</h2>
+                    </div>
+                    <div class="mini-card">
+                        <p>Pending Duties</p>
+                        <h2 class="red-text" id="stat-pending">0</h2>
+                    </div>
+                    <div class="mini-card">
+                        <p>Skipped Duties</p>
+                        <h2 class="yellow-text" id="stat-skipped">0</h2>
+                    </div>
+                    <div class="mini-card">
+                        <p>Total Duties</p>
+                        <h2 class="blue-text" id="stat-total">0</h2>
+                    </div>
+                </div>
+
+                <div class="dashboard-panel">
+                    <h3 class="dashboard-panel-title"><i class="fa-solid fa-chart-line"></i> Duty Completion Insights</h3>
+                    <div class="dashboard-chart-grid">
+                        <div class="dashboard-chart-card">
+                            <h4>Allocation Distribution</h4>
+                            <canvas id="barchart"></canvas>
+                        </div>
+                        <div class="dashboard-chart-card">
+                            <h4>Status Overview</h4>
+                            <canvas id="doughnut"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== CONTACT US SECTION ==================== -->
+        <section id="contact" class="management-section">
+            <div class="section-card">
+                <div class="contact-header">
+                    <h2>Contact Support & Helpdesk</h2>
+                    <p>Get in touch with our roster system administrator</p>
+                </div>
+
+                <div class="contact-main">
+                    <div class="contact-grid">
+                        <div class="connect-side">
+                            <h2>Let's Connect</h2>
+                            <p class="connect-text">
+                                Have questions about duty allocations, request approvals, or system permissions? Our team is here to assist you!
+                            </p>
+
+                            <div class="info-group">
+                                <div class="info-box">
+                                    <div class="icon-sq"><i class="fa-solid fa-location-dot"></i></div>
+                                    <div class="text-sq">
+                                        <strong>Visit Us</strong>
+                                        <p>Silicon Valley Campus<br>123 Innovation Drive, San Jose, CA</p>
+                                    </div>
+                                </div>
+
+                                <div class="info-box">
+                                    <div class="icon-sq"><i class="fa-solid fa-phone"></i></div>
+                                    <div class="text-sq">
+                                        <strong>Call Us</strong>
+                                        <p>+1 (555) 123-4567<br>Mon-Fri: 9:00 AM - 6:00 PM PST</p>
+                                    </div>
+                                </div>
+
+                                <div class="info-box">
+                                    <div class="icon-sq"><i class="fa-solid fa-envelope"></i></div>
+                                    <div class="text-sq">
+                                        <strong>Email Us</strong>
+                                        <p>support@roster-system.edu<br>admin@roster-system.edu</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="follow-us">
+                                <h4>Follow Us</h4>
+                                <div class="social-row">
+                                    <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                                    <a href="https://x.com/Chanchala654321" target="_blank" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                                    <a href="https://www.linkedin.com/in/chanchala-sidar/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                                    <a href="https://www.instagram.com/accounts/login/?hl=en" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="contact-form">
+                            <div class="input-field">
+                                <label for="contact-name">Full Name *</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fa-regular fa-user"></i>
+                                    <input type="text" id="contact-name" placeholder="John Doe" required>
+                                </div>
+                            </div>
+
+                            <div class="input-field">
+                                <label for="contact-email">Email Address *</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fa-regular fa-envelope"></i>
+                                    <input type="email" id="contact-email" placeholder="john@example.com" required>
+                                </div>
+                            </div>
+
+                            <div class="input-field">
+                                <label for="contact-subject">Subject *</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fa-regular fa-comment-dots"></i>
+                                    <select id="contact-subject" required>
+                                        <option value="" selected disabled>Select a subject</option>
+                                        <option value="general">General Inquiry</option>
+                                        <option value="technical">Technical Support</option>
+                                        <option value="account">Account Access</option>
+                                        <option value="duty">Duty Management Help</option>
+                                        <option value="request">Request Status Issue</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="input-field">
+                                <label for="contact-message">Message *</label>
+                                <textarea id="contact-message" placeholder="Tell us how we can help you..." rows="4" required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-send">
+                                <i class="fa-solid fa-paper-plane"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FOOTER ==================== -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <img src="./logo.png" alt="RMS Logo">
+                        <span>Roster Management System</span>
+                    </div>
+                    <p class="footer-desc">
+                        Smart Roster Management App for organizing duties, tracking task completion, and ensuring fair responsibility distribution across team members.
+                    </p>
+                </div>
+
+                <div class="footer-col footer-a">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home-section">Home</a></li>
+                        <li><a href="#duties-section">Duties</a></li>
+                        <li><a href="#user-section">Users</a></li>
+                        <li><a href="#management-section-two">Requests</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col footer-a">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#dashboard-section">Dashboard</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Connect With Us</h4>
+                    <div class="footer-socials">
+                        <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://x.com/Chanchala654321" target="_blank" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="https://www.linkedin.com/in/chanchala-sidar/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://www.instagram.com/accounts/login/?hl=en" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Roster Management App | Designed & Developed by Chanchala Sidar</p>
+                <p>Powered by RMS Technology</p>
+            </div>
+        </footer>
+    </div>
 
     <script src="./script.js"></script>
 </body>
-
 
 </html>
